@@ -16,3 +16,5 @@ const UserSchema= new mongoose.Schema({
         default:'user',
     }
 })
+
+export const UserModel=mongoose.model("user",UserSchema)
