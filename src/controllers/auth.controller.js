@@ -4,7 +4,7 @@ import express from 'express'
 const router = express.Router()
 
 export async function UserRegistration(req,res){
-   const alreadtExist=UserModel.findOne({
+   const alreadtExist=await UserModel.findOne({
     $or:[
         {username:req.body.username},
         {email:request.body.email}
@@ -16,7 +16,7 @@ if(alreadtExist){
     })
 }
  
-const user=UserModel.create(req.body)
+const user=await UserModel.create(req.body)
 }
 
 
