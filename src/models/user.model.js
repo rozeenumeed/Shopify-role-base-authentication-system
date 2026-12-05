@@ -24,4 +24,3 @@ const UserSchema= new mongoose.Schema({
 
 export const UserModel=mongoose.model("user",UserSchema)
 
-// Testing GitDoc AI commit message generation
