@@ -7,7 +7,7 @@ export async function UserRegistration(req,res){
    const alreadtExist=await UserModel.findOne({
     $or:[
         {username:req.body.username},
-        {email:request.body.email}
+        {email:req.body.email}
     ]
 })
 if(alreadtExist){
