@@ -24,4 +24,4 @@ const UserSchema= new mongoose.Schema({
 
 export const UserModel=mongoose.model("user",UserSchema)
 
-// I am rozeen This code s about model schemaa
+

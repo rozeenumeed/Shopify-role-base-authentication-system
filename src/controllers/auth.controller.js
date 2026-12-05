@@ -41,4 +41,38 @@ res.status(200).json({
 
 }
 
+export async function UserLogin(req,res){
+  const {username, email, password}= req.body
+ 
+  const user=UserModel.findOne({
+    $or:[
+        {username},
+        {email}
+    ]
+  })
+  if(!user){
+    return res.status(404).json({
+        message:"User not found"
+    })
+  }
+ 
+  const MatchPassword=await bcrypt.compare(password,user.password)
+  if(!MatchPassword){
+    return res.status(404).json({
+        message:"Incorrect password"
+    })
+  }
+  const token=jwt.sign(
+    {id:user._id,
+    role:user.role
+    },
+    process.env.TOKEN_KEY
+    )
+
+    res.cookie("token",token)
+
+    res.status(200).json({
+        message:"token is created from login"
+    })
+}
 
