@@ -3,13 +3,20 @@ import express from 'express'
 
 const router = express.Router()
 
-export async function UserRegistration(){
+export async function UserRegistration(req,res){
    const alreadtExist=UserModel.findOne({
     $or:[
         {username:req.body.username},
         {email:request.body.email}
     ]
 })
+if(alreadtExist){
+   return  res.status(409).json({
+        message:"User already exist"
+    })
+}
+ 
+const user=UserModel.create(req.body)
 }
 
 
