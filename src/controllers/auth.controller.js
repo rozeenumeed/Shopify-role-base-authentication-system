@@ -1,4 +1,5 @@
 import { UserModel } from "../models/user.model.js";
+import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
 
 import jwt from "jsonwebtoken";
@@ -19,8 +20,10 @@ if(alreadtExist){
         message:"User already exist"
     })
 }
- 
-const user=await UserModel.create(req.body)
+ const user = await UserModel.create({
+    ...req.body,
+    password: await bcrypt.hash(req.body.password, 10)
+})
 
 const token=jwt.sign({
     id:user._id,
