@@ -9,7 +9,7 @@ export async function connectDb(){
        console.log("Db is connected")
     }
     catch(err){
-        
+        return res.status()
     }
    
 }
