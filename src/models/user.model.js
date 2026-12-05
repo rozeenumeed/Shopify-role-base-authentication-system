@@ -24,6 +24,4 @@ const UserSchema= new mongoose.Schema({
 
 export const UserModel=mongoose.model("user",UserSchema)
 
-// Testing AI-generated commit messages
-// i am rozeen 
-
+// I am rozeen This code s about model schemaa
